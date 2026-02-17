@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BTC 定投实时看板</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div>
+          <h1>比特币定投实时看板</h1>
+          <p>记录每周定投，并结合实时价格展示持仓表现</p>
+        </div>
+        <div class="last-update" id="lastUpdate">数据更新时间：--</div>
+      </header>
+
+      <section class="metrics-grid">
+        <article class="metric-card">
+          <h2>本周买入数量</h2>
+          <p class="metric-value" id="weeklyQty">-- BTC</p>
+        </article>
+        <article class="metric-card">
+          <h2>本周买入金额</h2>
+          <p class="metric-value" id="weeklyAmount">--</p>
+        </article>
+        <article class="metric-card">
+          <h2>总计持仓数量</h2>
+          <p class="metric-value" id="totalQty">-- BTC</p>
+        </article>
+        <article class="metric-card">
+          <h2>BTC 实时价格</h2>
+          <p class="metric-value" id="btcPrice">--</p>
+        </article>
+        <article class="metric-card metric-card-highlight">
+          <h2>持仓浮盈亏比</h2>
+          <p class="metric-value" id="pnlRatio">--</p>
+          <small id="pnlText">浮盈亏金额：--</small>
+        </article>
+      </section>
+
+      <section class="chart-section">
+        <div class="chart-legend">
+          <span><i class="dot line-price"></i>BTC 价格</span>
+          <span><i class="dot line-avg"></i>持仓均价</span>
+          <span><i class="dot bubble-buy"></i>每周买入（气泡大小 = 金额）</span>
+        </div>
+        <svg id="chart" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-label="BTC 定投图表"></svg>
+      </section>
+
+      <section class="table-section">
+        <div class="table-header">
+          <h2>每周定投记录</h2>
+          <button id="addDemoDataBtn">添加一条模拟周记录</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>买入金额 (USD)</th>
+                <th>买入数量 (BTC)</th>
+                <th>买入价 (USD)</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
